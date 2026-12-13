@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarav Assistant · Welcome</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head><body class="entry-body"><main class="entry-card">
+<div class="orb small-orb"><span></span></div><p class="eyebrow">PERSONAL AI</p><h1>Aarav Assistant</h1>
+<p class="muted">Enter the private website password to continue.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}{% endwith %}
+<form method="post" action="{{ url_for('enter') }}"><label for="entry_password">Website password</label><input id="entry_password" name="entry_password" type="password" required autocomplete="current-password" placeholder="Enter password"><button class="primary full" type="submit">Enter Assistant</button></form>
+<p class="tiny muted">Private access · Keep your password secret</p>
+</main></body></html>
